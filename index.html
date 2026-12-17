@@ -1,117 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VidooCash</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090510;
- color:white;
- font-family:Arial,sans-serif;
- padding-bottom:75px;
+ margin:0;background:#08050e;color:white;
+ font-family:Arial,sans-serif;padding-bottom:85px
 }
 header{
- padding:22px 16px;
- background:linear-gradient(120deg,#160827,#080510);
+ padding:20px 17px;
+ background:linear-gradient(130deg,#210d39,#09050f);
+ border-bottom:1px solid #38204d
 }
-.logo{
- font-size:29px;
- font-weight:900;
- color:white;
- text-shadow:0 0 12px #9c40ff;
-}
-.logo span{color:#ffd700}
+.logo{font-size:27px;font-weight:900}
+.logo b{color:#ffd34e}
+.logo small{color:#d9b4ff;font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
 .coins{
- background:#241336;
- padding:12px;
- border-radius:12px;
- margin-top:15px;
- display:inline-block;
- color:#ffd700;
+ background:#241638;color:#ffd54d;
+ border:1px solid #78532a;border-radius:30px;
+ padding:10px 13px;font-weight:bold
 }
-h2{margin:22px 16px 12px}
+h3{margin:24px 16px 13px}
 .vip{
- margin:15px;
- padding:20px;
- border-radius:18px;
- background:linear-gradient(120deg,#754000,#ffd700,#8b4b00);
- color:#160b00;
- font-weight:bold;
+ margin:17px;padding:19px;border-radius:18px;
+ background:linear-gradient(120deg,#58300b,#e6ad34,#6d3c0a);
+ color:#160d08;box-shadow:0 0 20px #b77b273d
 }
+.vip h2{margin:0 0 8px}
 .vip button{
- background:#170c20;
- color:#ffd700;
- border:0;
- padding:12px 25px;
- border-radius:10px;
- margin-top:10px;
+ background:#17101f;color:#ffd65b;border:0;
+ padding:12px 22px;border-radius:10px;
+ font-weight:bold;margin-top:12px
 }
-.section{
- margin:15px;
- padding:18px;
- border-radius:15px;
- background:#191024;
+.hero{
+ margin:16px;height:205px;border-radius:18px;
+ padding:20px;display:flex;flex-direction:column;
+ justify-content:flex-end;
+ background:linear-gradient(0deg,#13071e,#50236b,#180d27);
+ border:1px solid #70449a;
 }
-.video{
- display:inline-block;
- width:46%;
- margin:1%;
- height:120px;
- border-radius:12px;
- background:linear-gradient(140deg,#482071,#130b20);
- text-align:center;
- padding-top:45px;
+.hero .tag{color:#ffd34e;font-size:12px}
+.hero h1{font-size:27px;margin:8px 0}
+.hero button{
+ background:#e9b83d;border:0;border-radius:9px;
+ padding:11px 17px;font-weight:bold;width:max-content
 }
+.cards{
+ display:flex;gap:12px;overflow-x:auto;
+ padding:0 16px 10px
+}
+.poster{
+ min-width:135px;height:185px;border-radius:13px;
+ background:linear-gradient(145deg,#592878,#160b23);
+ display:flex;align-items:end;padding:12px;
+ font-weight:bold;border:1px solid #51336a
+}
+.poster:nth-child(2){background:linear-gradient(145deg,#87462e,#24101d)}
+.poster:nth-child(3){background:linear-gradient(145deg,#254d72,#101225)}
+.poster:nth-child(4){background:linear-gradient(145deg,#805329,#24101c)}
+.history{
+ margin:0 16px;padding:18px;background:#171020;
+ border:1px solid #382348;border-radius:13px;
+ color:#cdbbdc;font-size:14px
+}
+.history b{color:#fff}
+.page{display:none}
+.page.active{display:block}
 nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:#160d20;
- display:flex;
- justify-content:space-around;
- padding:17px 5px;
- border-top:1px solid #583080;
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#130c1c;border-top:1px solid #49305c;
+ display:flex;justify-content:space-around;padding:13px 5px;
 }
-nav a{color:white;text-decoration:none;font-size:13px}
-.gold{color:#ffd700}
+nav button{
+ background:none;border:0;color:#b9a9c9;font-size:13px
+}
+nav button.active{color:#ffd34e;font-weight:bold}
+nav span{display:block;font-size:20px;margin-bottom:4px}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">♛ Vidoo<span>Cash</span></div>
- <div class="coins">🪙 0 Koin</div>
+ <div class="top">
+  <div class="logo">♛ Vidoo<b>Cash</b><br>
+   <small>Drama & Entertainment</small>
+  </div>
+  <div class="coins">🪙 0 Koin</div>
+ </div>
 </header>
 
-<div class="vip">
- <h2>👑 VidooCash VIP</h2>
- Nikmati pengalaman menonton lebih menarik!
- <br><button>LIHAT VIP</button>
-</div>
+<main id="home" class="page active">
+ <div class="vip">
+  <h2>👑 VIP MEMBER</h2>
+  <div>Nikmati pengalaman menonton lebih eksklusif.</div>
+  <button onclick="alert('Halaman VIP segera hadir')">LIHAT VIP →</button>
+ </div>
 
-<h2>🔥 Drama Populer</h2>
-<div class="section">
- <div class="video">▶ Drama 1</div>
- <div class="video">▶ Drama 2</div>
- <div class="video">▶ Drama 3</div>
- <div class="video">▶ Drama 4</div>
-</div>
+ <div class="hero">
+  <div class="tag">✦ DRAMA PILIHAN</div>
+  <h1>Cinta di Balik Rahasia</h1>
+  <div>Drama penuh kisah dan kejutan.</div>
+  <button onclick="alert('Video segera tersedia')">▶ TONTON SEKARANG</button>
+ </div>
 
-<h2>▶ Lanjutkan Menonton</h2>
-<div class="section">Belum ada riwayat tontonan.</div>
+ <h3>🔥 Drama Populer</h3>
+ <div class="cards">
+  <div class="poster">💕<br>Rahasia Cinta</div>
+  <div class="poster">👑<br>Ratu Terakhir</div>
+  <div class="poster">🌹<br>Cinta Terlarang</div>
+  <div class="poster">💎<br>Jalan Kesuksesan</div>
+ </div>
 
-<h2>🎁 Hadiah Harian</h2>
-<div class="section">
- Tonton iklan untuk mendapatkan hadiah koin!
-</div>
+ <h3>▶ Lanjutkan Menonton</h3>
+ <div class="history">
+  <b>Riwayat tontonan</b><br><br>
+  Belum ada drama yang ditonton.
+ </div>
+
+ <h3>🎁 Hadiah Harian</h3>
+ <div class="history">
+  Tonton iklan reward yang selesai untuk mendapatkan 20 koin.
+ </div>
+</main>
+
+<main id="video" class="page">
+ <h3>🎬 Semua Drama</h3>
+ <div class="cards">
+  <div class="poster">💕<br>Rahasia Cinta</div>
+  <div class="poster">👑<br>Ratu Terakhir</div>
+  <div class="poster">🌹<br>Cinta Terlarang</div>
+  <div class="poster">💎<br>Jalan Kesuksesan</div>
+ </div>
+</main>
+
+<main id="profile" class="page">
+ <h3>👤 Profil Saya</h3>
+ <div class="history">
+  <b>Pengguna VidooCash</b><br><br>
+  Saldo: 0 Koin
+  <hr>
+  My List<br><br>
+  Riwayat Tontonan<br><br>
+  Riwayat Koin<br><br>
+  Pengaturan Akun
+ </div>
+</main>
 
 <nav>
- <a href="#">🏠 Beranda</a>
- <a href="#">🎬 Video</a>
- <a href="#">👤 Profil</a>
+ <button class="active" onclick="showPage('home',this)">
+  <span>⌂</span>Beranda
+ </button>
+ <button onclick="showPage('video',this)">
+  <span>▶</span>Video
+ </button>
+ <button onclick="showPage('profile',this)">
+  <span>♙</span>Profil
+ </button>
 </nav>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+</script>
 </body>
 </html>
