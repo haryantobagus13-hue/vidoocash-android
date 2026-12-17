@@ -1,0 +1,12 @@
+{
+  "appName": "VidooCash",
+  "packageName": "com.vidoocash.app",
+  "version": "1.0.0",
+  "backendUrl": "https://vidoocash-backend.onrender.com",
+  "theme": {
+    "background": "#090510",
+    "primary": "#8B35FF",
+    "gold": "#FFD700",
+    "text": "#FFFFFF"
+  }
+}
