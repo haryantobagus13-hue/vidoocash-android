@@ -93,7 +93,31 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
  </div>
 </header>
 
-<main id="home" class="page active">
+
+<main id="profile" class="page">
+ <h3>👤 Profil Saya</h3>
+
+ <div class="history">
+  <b id="userName">Memuat profil...</b><br><br>
+  <span id="userEmail">Silakan login terlebih dahulu.</span>
+  <hr>
+  <div>Saldo Koin: <b id="profileCoins">0</b></div>
+  <br>
+  <div>Koin Diperoleh: <b id="earnedCoins">0</b></div>
+  <br>
+  <div>Koin Dibeli: <b id="purchasedCoins">0</b></div>
+  <br>
+  <div>Status VIP: <b id="vipStatus">Belum VIP</b></div>
+  <br>
+  <div>Kode Referral: <b id="referralCode">-</b></div>
+  <hr>
+  My List<br><br>
+  Riwayat Tontonan<br><br>
+  Riwayat Koin<br><br>
+  Pengaturan Akun
+ </div>
+</main>
+
  <div class="vip">
   <h2>👑 VIP MEMBER</h2>
   <div>Nikmati pengalaman menonton lebih eksklusif.</div>
@@ -163,6 +187,57 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
 </nav>
 
 <script>
+
+const API_URL = "https://vidoocash-api.haryantobagus13.workers.dev";
+
+async function loadUserProfile() {
+  const token = localStorage.getItem("vidoocash_token");
+
+  if (!token) {
+    document.getElementById("userName").textContent = "Belum Login";
+    document.getElementById("userEmail").textContent = "Silakan login terlebih dahulu.";
+    return;
+  }
+
+  try {
+    const response = await fetch(API_URL + "/api/user/profile", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      localStorage.removeItem("vidoocash_token");
+      document.getElementById("userName").textContent = "Silakan Login Kembali";
+      document.getElementById("userEmail").textContent = data.message || "Sesi berakhir.";
+      return;
+    }
+
+    const user = data.user;
+
+    document.getElementById("userName").textContent = user.name;
+    document.getElementById("userEmail").textContent = user.email;
+    document.getElementById("profileCoins").textContent = user.coins;
+    document.getElementById("earnedCoins").textContent = user.earned_coins;
+    document.getElementById("purchasedCoins").textContent = user.purchased_coins;
+    document.getElementById("vipStatus").textContent = user.is_vip ? "VIP Aktif" : "Belum VIP";
+    document.getElementById("referralCode").textContent = user.referral_code;
+
+    document.querySelector(".coins").textContent = "🪙 " + user.coins + " Koin";
+
+  } catch (error) {
+    document.getElementById("userName").textContent = "Gagal Menghubungi Server";
+    document.getElementById("userEmail").textContent = "Periksa koneksi internet.";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadUserProfile);
+
+ 
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
