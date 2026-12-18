@@ -90,22 +90,11 @@ let isRegister = false;
 
 document.getElementById("switchLink").onclick = () => {
   isRegister = !isRegister;
-
-  document.getElementById("nameField").style.display =
-    isRegister ? "block" : "none";
-
-  document.getElementById("subtitle").textContent =
-    isRegister ? "Buat akun VidooCash baru" : "Selamat datang kembali!";
-
-  document.getElementById("submitBtn").textContent =
-    isRegister ? "DAFTAR" : "MASUK";
-
-  document.getElementById("switchText").textContent =
-    isRegister ? "Sudah punya akun?" : "Belum punya akun?";
-
-  document.getElementById("switchLink").textContent =
-    isRegister ? "Login sekarang" : "Daftar sekarang";
-
+  document.getElementById("nameField").style.display = isRegister ? "block" : "none";
+  document.getElementById("subtitle").textContent = isRegister ? "Buat akun VidooCash baru" : "Selamat datang kembali!";
+  document.getElementById("submitBtn").textContent = isRegister ? "DAFTAR" : "MASUK";
+  document.getElementById("switchText").textContent = isRegister ? "Sudah punya akun?" : "Belum punya akun?";
+  document.getElementById("switchLink").textContent = isRegister ? "Login sekarang" : "Daftar sekarang";
   document.getElementById("name").required = isRegister;
 };
 
@@ -121,19 +110,12 @@ document.getElementById("authForm").onsubmit = async (e) => {
   button.textContent = "MEMPROSES...";
 
   try {
-    const endpoint = isRegister
-      ? "/api/auth/register"
-      : "/api/auth/login";
-
-    const body = isRegister
-      ? { name, email, password }
-      : { email, password };
+    const endpoint = isRegister ? "/api/auth/register" : "/api/auth/login";
+    const body = isRegister ? { name, email, password } : { email, password };
 
     const response = await fetch(API_URL + endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     });
 
@@ -150,13 +132,7 @@ document.getElementById("authForm").onsubmit = async (e) => {
     }
 
     localStorage.setItem("vidoocash_token", data.token);
-
-    alert(
-      isRegister
-        ? "Pendaftaran berhasil! Selamat datang di VidooCash."
-        : "Login berhasil! Selamat datang kembali."
-    );
-
+    alert(isRegister ? "Pendaftaran berhasil!" : "Login berhasil!");
     window.location.href = "index.html";
 
   } catch (error) {
@@ -166,8 +142,6 @@ document.getElementById("authForm").onsubmit = async (e) => {
     button.textContent = isRegister ? "DAFTAR" : "MASUK";
   }
 };
-</script>
-
 
 </script>
 </body>
