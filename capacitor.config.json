@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.vidoocash.app",
+  "appName": "VidooCash",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
