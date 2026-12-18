@@ -1,16 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - VidooCash</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  background:radial-gradient(circle at top,#32134d,#08050e 65%);
+  color:white;font-family:Arial,sans-serif
+}
+.card{
+  width:100%;max-width:390px;
+  padding:28px 22px;
+  border:1px solid #68418a;border-radius:22px;
+  background:#130c1d;
+  box-shadow:0 0 35px #8c35c955
+}
+.logo{text-align:center;font-size:32px;font-weight:900}
+.logo span{color:#ffd34e}
+.subtitle{text-align:center;color:#cbb8dc;margin:12px 0 25px}
+label{display:block;margin:15px 0 7px;color:#e8dafa}
+input{
+  width:100%;padding:14px;border-radius:10px;
+  border:1px solid #624477;background:#21152d;
+  color:white;font-size:16px;outline:none
+}
+button{
+  width:100%;padding:15px;margin-top:22px;
+  border:0;border-radius:10px;
+  background:linear-gradient(100deg,#a34be8,#f0bd42);
+  color:#160d20;font-weight:bold;font-size:16px
+}
+button:disabled{opacity:.6}
+.switch{text-align:center;margin-top:22px;color:#cbb8dc}
+.switch a{color:#ffd34e;font-weight:bold;text-decoration:none}
+#nameField{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">♛ Vidoo<span>Cash</span></div>
+  <p class="subtitle" id="subtitle">Selamat datang kembali!</p>
+
+  <form id="authForm">
+    <div id="nameField">
+      <label>Nama lengkap</label>
+      <input id="name" type="text" placeholder="Nama kamu">
+    </div>
+
+    <label>Email</label>
+    <input id="email" type="email" required placeholder="Masukkan email">
+
+    <label>Password</label>
+    <input id="password" type="password" required minlength="6"
+      placeholder="Masukkan password">
+
+    <button id="submitBtn" type="submit">MASUK</button>
+  </form>
+
+  <div class="switch">
+    <span id="switchText">Belum punya akun?</span>
+    <a href="#" id="switchLink">Daftar sekarang</a>
+  </div>
+</div>
+
 <script>
 const API_URL = "https://vidoocash-api.haryantobagus13.workers.dev";
-
 let isRegister = false;
 
-document.getElementById("switchLink").onclick = () => {
+document.getElementById("switchLink").onclick = (e) => {
+  e.preventDefault();
   isRegister = !isRegister;
-  document.getElementById("nameField").style.display = isRegister ? "block" : "none";
-  document.getElementById("subtitle").textContent = isRegister ? "Buat akun VidooCash baru" : "Selamat datang kembali!";
-  document.getElementById("submitBtn").textContent = isRegister ? "DAFTAR" : "MASUK";
-  document.getElementById("switchText").textContent = isRegister ? "Sudah punya akun?" : "Belum punya akun?";
-  document.getElementById("switchLink").textContent = isRegister ? "Login sekarang" : "Daftar sekarang";
+
+  document.getElementById("nameField").style.display =
+    isRegister ? "block" : "none";
+  document.getElementById("subtitle").textContent =
+    isRegister ? "Buat akun VidooCash baru" : "Selamat datang kembali!";
+  document.getElementById("submitBtn").textContent =
+    isRegister ? "DAFTAR" : "MASUK";
+  document.getElementById("switchText").textContent =
+    isRegister ? "Sudah punya akun?" : "Belum punya akun?";
+  document.getElementById("switchLink").textContent =
+    isRegister ? "Login sekarang" : "Daftar sekarang";
   document.getElementById("name").required = isRegister;
 };
 
@@ -26,12 +102,17 @@ document.getElementById("authForm").onsubmit = async (e) => {
   button.textContent = "MEMPROSES...";
 
   try {
-    const endpoint = isRegister ? "/api/auth/register" : "/api/auth/login";
-    const body = isRegister ? { name, email, password } : { email, password };
+    const endpoint = isRegister
+      ? "/api/auth/register"
+      : "/api/auth/login";
+
+    const body = isRegister
+      ? { name, email, password }
+      : { email, password };
 
     const response = await fetch(API_URL + endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {"Content-Type":"application/json"},
       body: JSON.stringify(body)
     });
 
@@ -58,7 +139,6 @@ document.getElementById("authForm").onsubmit = async (e) => {
     button.textContent = isRegister ? "DAFTAR" : "MASUK";
   }
 };
-
 </script>
 </body>
 </html>
