@@ -1,74 +1,86 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login VidooCash</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;background:
- radial-gradient(circle at top,#38145c,#0a0610 55%);
- color:white;font-family:Arial,sans-serif;
- display:flex;align-items:center;justify-content:center;
- padding:20px
-}
-.container{
- width:100%;max-width:390px;background:#160e20;
- border:1px solid #593477;border-radius:22px;
- padding:28px 22px;box-shadow:0 0 35px #8129ba35
-}
-.logo{text-align:center;font-size:32px;font-weight:900}
-.logo span{color:#ffd34e}
-.crown{text-align:center;font-size:45px}
-.subtitle{text-align:center;color:#c7b3d8;margin:10px 0 25px}
-label{display:block;margin:15px 0 8px}
-input{
- width:100%;padding:14px;border-radius:10px;
- border:1px solid #54376a;background:#0c0812;
- color:white;font-size:15px;outline:none
-}
-button{
- width:100%;padding:15px;margin-top:20px;
- border:0;border-radius:11px;
- background:linear-gradient(100deg,#9a55e8,#ffd34e);
- color:#160d20;font-weight:bold;font-size:16px
-}
-.switch{text-align:center;margin-top:22px;color:#d7c6e5;font-size:14px}
-.switch a{color:#ffd34e;cursor:pointer}
-.note{text-align:center;font-size:11px;color:#927fa1;margin-top:20px}
-</style>
-</head>
-<body>
-<div class="container">
- <div class="crown">👑</div>
- <div class="logo">Vidoo<span>Cash</span></div>
- <div class="subtitle" id="subtitle">Selamat datang kembali!</div>
+const API_URL = "https://vidoocash-api.haryantobagus13.workers.dev";
 
- <form id="authForm">
-  <div id="nameField" style="display:none">
-   <label>Nama pengguna</label>
-   <input id="name" placeholder="Masukkan nama">
-  </div>
+let isRegister = false;
 
-  <label>Email</label>
-  <input id="email" type="email" placeholder="nama@email.com" required>
+document.getElementById("switchLink").onclick = () => {
+  isRegister = !isRegister;
 
-  <label>Password</label>
-  <input id="password" type="password"
-   placeholder="Minimal 8 karakter" minlength="8" required>
+  document.getElementById("nameField").style.display =
+    isRegister ? "block" : "none";
 
-  <button id="submitBtn" type="submit">MASUK</button>
- </form>
+  document.getElementById("subtitle").textContent =
+    isRegister ? "Buat akun VidooCash baru" : "Selamat datang kembali!";
 
- <div class="switch">
-  <span id="switchText">Belum punya akun?</span>
-  <a id="switchLink">Daftar sekarang</a>
- </div>
+  document.getElementById("submitBtn").textContent =
+    isRegister ? "DAFTAR" : "MASUK";
 
- <div class="note">VidooCash © 2026</div>
-</div>
+  document.getElementById("switchText").textContent =
+    isRegister ? "Sudah punya akun?" : "Belum punya akun?";
+
+  document.getElementById("switchLink").textContent =
+    isRegister ? "Login sekarang" : "Daftar sekarang";
+
+  document.getElementById("name").required = isRegister;
+};
+
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const button = document.getElementById("submitBtn");
+
+  button.disabled = true;
+  button.textContent = "MEMPROSES...";
+
+  try {
+    const endpoint = isRegister
+      ? "/api/auth/register"
+      : "/api/auth/login";
+
+    const body = isRegister
+      ? { name, email, password }
+      : { email, password };
+
+    const response = await fetch(API_URL + endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      alert(data.message || "Terjadi kesalahan.");
+      return;
+    }
+
+    if (!data.token) {
+      alert("Token login tidak ditemukan.");
+      return;
+    }
+
+    localStorage.setItem("vidoocash_token", data.token);
+
+    alert(
+      isRegister
+        ? "Pendaftaran berhasil! Selamat datang di VidooCash."
+        : "Login berhasil! Selamat datang kembali."
+    );
+
+    window.location.href = "index.html";
+
+  } catch (error) {
+    alert("Tidak dapat menghubungi server. Periksa koneksi internet.");
+  } finally {
+    button.disabled = false;
+    button.textContent = isRegister ? "DAFTAR" : "MASUK";
+  }
+};
 
 <script>
 let isRegister=false;
