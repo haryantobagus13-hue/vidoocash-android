@@ -260,11 +260,19 @@ nav span{
   Belum ada drama yang ditonton.
  </div>
 
- <h3>🎁 Hadiah Harian</h3>
+<h3>🎁 Check-in Harian</h3>
 
- <div class="history">
-  Tonton iklan reward yang selesai untuk mendapatkan 20 koin.
- </div>
+<div class="history" id="checkinCard">
+ <b>Hadiah Check-in: 20 Koin</b>
+
+ <p id="checkinMessage">
+  Memeriksa status check-in...
+ </p>
+
+ <button id="checkinButton" disabled>
+  HADIAH BELUM TERSEDIA
+ </button>
+</div>
 
 </main>
 
@@ -436,6 +444,55 @@ async function loadUserProfile(){
 
 }
 
+// MEMERIKSA STATUS CHECK-IN HARIAN
+async function loadCheckinStatus(){
+
+ const token = localStorage.getItem("vidoocash_token");
+
+ if(!token) return;
+
+ const message = document.getElementById("checkinMessage");
+ const button = document.getElementById("checkinButton");
+
+ try{
+
+  const response = await fetch(
+   API_URL + "/api/checkin/status",
+   {
+    method:"GET",
+    headers:{
+     "Authorization":"Bearer " + token
+    }
+   }
+  );
+
+  const data = await response.json();
+
+  if(!response.ok || !data.success){
+   message.textContent = "Gagal memeriksa status check-in.";
+   return;
+  }
+
+  if(data.checkedIn){
+   message.textContent = "Kamu sudah check-in hari ini.";
+  }else{
+   message.textContent = "Kamu belum check-in hari ini. Hadiah 20 koin menunggu verifikasi iklan.";
+  }
+
+  button.textContent = data.rewardEnabled
+   ? "KLAIM 20 KOIN"
+   : "HADIAH BELUM TERSEDIA";
+
+  button.disabled = !data.rewardEnabled;
+
+ }catch(error){
+
+  message.textContent = "Tidak dapat menghubungi server.";
+
+ }
+
+ }
+ 
 // NAVIGASI HALAMAN
 function showPage(id,btn){
 
@@ -467,10 +524,10 @@ function logout(){
 
 }
 
-document.addEventListener(
- "DOMContentLoaded",
- loadUserProfile
-);
+document.addEventListener("DOMContentLoaded", () => {
+ loadUserProfile();
+ loadCheckinStatus();
+});
 
 </script>
 
