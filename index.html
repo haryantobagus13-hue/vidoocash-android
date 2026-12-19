@@ -26,7 +26,7 @@ h3{margin:24px 16px 13px}
 .profile-card{margin:0 16px;padding:20px;background:linear-gradient(145deg,#21132e,#120b1b);border:1px solid #583477;border-radius:16px}
 .profile-name{font-size:20px;font-weight:bold;color:#fff}.profile-email{color:#c6afd9;margin-top:7px;overflow-wrap:anywhere}
 .profile-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #382348}
-.profile-row:last-child{border-bottom:0}.profile-row span{color:#cdbbdc}.profile-row b{color:#ffd34e;text-align:right}
+.profile-row:last-child{border-bottom:0}.profile-row span{color:#cdbbdc}.profile-row b{color:#ffd34e;text-align:right;overflow-wrap:anywhere}
 .logout{margin-top:20px;width:100%;padding:13px;background:#35162e;border:1px solid #8b365c;color:#ffb4c7;border-radius:10px;font-weight:bold}
 .admin-button{display:none;margin-top:12px;width:100%;padding:14px;background:linear-gradient(110deg,#7541a1,#32134e);border:1px solid #bd8bea;color:#fff;border-radius:10px;font-weight:bold;font-size:14px}
 nav{position:fixed;bottom:0;left:0;width:100%;background:#130c1c;border-top:1px solid #49305c;display:flex;justify-content:space-around;padding:13px 5px;z-index:10}
@@ -124,8 +124,24 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
   <div class="profile-row"><span>🪙 Saldo Koin</span><b id="profileCoins">0</b></div>
   <div class="profile-row"><span>Koin Diperoleh</span><b id="earnedCoins">0</b></div>
   <div class="profile-row"><span>Koin Dibeli</span><b id="purchasedCoins">0</b></div>
+
   <div class="profile-row"><span>👑 Status VIP</span><b id="vipStatus">Belum VIP</b></div>
-  <div class="profile-row"><span>Kode Referral</span><b id="referralCode">-</b></div>
+  <div class="profile-row"><span>Paket VIP</span><b id="vipPlan">-</b></div>
+  <div class="profile-row"><span>VIP Berakhir</span><b id="vipExpiry">-</b></div>
+
+  <hr style="border-color:#382348;margin:18px 0">
+
+  <div class="profile-row"><span>🎁 Kode Referral</span><b id="referralCode">-</b></div>
+  <div class="profile-row"><span>👥 Total Referral</span><b id="totalReferrals">0 orang</b></div>
+  <div class="profile-row"><span>✅ Referral Memenuhi Syarat</span><b id="qualifiedReferrals">0 orang</b></div>
+
+  <button
+   id="copyReferralButton"
+   type="button"
+   onclick="copyReferralCode()"
+   style="margin-top:12px;width:100%;padding:12px;background:#382348;border:1px solid #70449a;color:white;border-radius:10px;font-weight:bold">
+   SALIN KODE REFERRAL
+  </button>
 
   <!-- Tombol ini hanya muncul untuk akun admin -->
   <button
@@ -154,18 +170,32 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
 const API_URL="https://vidoocash-api.haryantobagus13.workers.dev";
 const TEST_HLS_URL="https://cdnapi.bamboo-cloud.com/api/entry/0_5onm39mf/flavors/playlist.m3u8?iid=6b26b06fa4c80726f301f074";
 const EPISODE_SECONDS=120;
-const TOTAL_SECONDS=276; // 4 menit 36 detik dari video uji coba
+const TOTAL_SECONDS=276;
 
 const videoPlayer=document.getElementById("videoPlayer");
 let hlsInstance=null;
 let currentEpisode=0;
 let switchingEpisode=false;
+let currentReferralCode="";
 
 const episodes=[
  {number:1,start:0,end:120},
  {number:2,start:120,end:240},
  {number:3,start:240,end:276}
 ];
+
+function formatDate(value){
+ if(!value)return "-";
+
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "-";
+
+ return date.toLocaleDateString("id-ID",{
+  day:"2-digit",
+  month:"long",
+  year:"numeric"
+ });
+}
 
 async function loadUserProfile(){
  const token=localStorage.getItem("vidoocash_token");
@@ -186,6 +216,8 @@ async function loadUserProfile(){
 
   const data=await response.json();
 
+  // Hapus token hanya jika server benar-benar menyatakan 401.
+  // Error 500/503 tidak boleh membuat pengguna otomatis logout.
   if(response.status===401){
    localStorage.removeItem("vidoocash_token");
    alert("Sesi login berakhir. Silakan login kembali.");
@@ -205,23 +237,59 @@ async function loadUserProfile(){
   document.getElementById("userEmail").textContent=user.email||"-";
 
   const coins=Number(user.coins??0);
-  document.getElementById("profileCoins").textContent=coins;
-  document.getElementById("earnedCoins").textContent=Number(user.earned_coins??0);
-  document.getElementById("purchasedCoins").textContent=Number(user.purchased_coins??0);
-  document.getElementById("vipStatus").textContent=user.is_vip?"VIP Aktif":"Belum VIP";
-  document.getElementById("referralCode").textContent=user.referral_code||"-";
-  document.getElementById("topCoins").textContent=coins;
+  document.getElementById("profileCoins").textContent=coins.toLocaleString("id-ID");
+  document.getElementById("earnedCoins").textContent=Number(user.earned_coins??0).toLocaleString("id-ID");
+  document.getElementById("purchasedCoins").textContent=Number(user.purchased_coins??0).toLocaleString("id-ID");
+  document.getElementById("topCoins").textContent=coins.toLocaleString("id-ID");
 
-  // Tampilkan tombol dashboard hanya jika role akun adalah admin.
+  // INFORMASI VIP
+  document.getElementById("vipStatus").textContent=
+   user.is_vip?"VIP Aktif":"Belum VIP";
+
+  document.getElementById("vipPlan").textContent=
+   user.is_vip?(user.vip_plan||"-"):"-";
+
+  document.getElementById("vipExpiry").textContent=
+   user.is_vip?formatDate(user.vip_expires_at):"-";
+
+  // INFORMASI REFERRAL
+  currentReferralCode=user.referral_code||"";
+
+  document.getElementById("referralCode").textContent=
+   currentReferralCode||"-";
+
+  document.getElementById("totalReferrals").textContent=
+   Number(user.total_referrals??0).toLocaleString("id-ID")+" orang";
+
+  document.getElementById("qualifiedReferrals").textContent=
+   Number(user.qualified_referrals??0).toLocaleString("id-ID")+" orang";
+
+  // Tombol dashboard hanya muncul untuk akun admin.
   const adminButton=document.getElementById("adminDashboardButton");
+
   if(adminButton){
    adminButton.style.display=
     String(user.role||"").toLowerCase()==="admin"?"block":"none";
   }
 
  }catch(error){
+  console.error("Load profile error:",error);
   document.getElementById("userName").textContent="Gagal Menghubungi Server";
   document.getElementById("userEmail").textContent="Periksa koneksi internet dan coba lagi.";
+ }
+}
+
+async function copyReferralCode(){
+ if(!currentReferralCode){
+  alert("Kode referral belum tersedia.");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(currentReferralCode);
+  alert("Kode referral berhasil disalin: "+currentReferralCode);
+ }catch(error){
+  alert("Tidak dapat menyalin kode. Silakan salin secara manual: "+currentReferralCode);
  }
 }
 
@@ -240,8 +308,13 @@ async function loadCheckinStatus(){
 
   const data=await response.json();
 
+  if(response.status===401){
+   message.textContent="Sesi login berakhir. Silakan login kembali.";
+   return;
+  }
+
   if(!response.ok||!data.success){
-   message.textContent="Gagal memeriksa status check-in.";
+   message.textContent=data.message||"Gagal memeriksa status check-in.";
    return;
   }
 
@@ -274,7 +347,7 @@ function renderEpisodes(){
  episodes.forEach((ep,index)=>{
   const button=document.createElement("button");
   button.className="episode-btn"+(index===currentEpisode?" selected":"");
-  button.textContent="Episode "+ep.number+" · "+Math.round((ep.end-ep.start))+" dtk";
+  button.textContent="Episode "+ep.number+" · "+Math.round(ep.end-ep.start)+" dtk";
   button.onclick=()=>playEpisode(index);
   list.appendChild(button);
  });
