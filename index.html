@@ -69,6 +69,59 @@ button{cursor:pointer}
 nav{position:fixed;bottom:0;left:0;width:100%;background:#130c1c;border-top:1px solid #49305c;display:flex;justify-content:space-around;padding:11px 5px;z-index:10}
 nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.active{color:#ffd34e;font-weight:bold}nav span{display:block;font-size:20px;margin-bottom:3px}
 .link-button{background:none;border:0;color:#d9b4ff;padding:7px 0}
+
+/* Tampilan tambahan: ikon 3D ungu dan emas */
+.shortcut-row{display:flex;justify-content:space-around;gap:8px;padding:10px 12px}
+.shortcut{flex:1;min-width:0;border:1px solid #624080;border-radius:15px;background:linear-gradient(145deg,#35204c,#12091d);padding:12px 5px;color:#fff;text-align:center;box-shadow:0 5px 0 #09040f,0 8px 16px #0008;cursor:pointer}
+.shortcut:active{transform:translateY(3px);box-shadow:0 2px 0 #09040f}
+.shortcut-icon{width:43px;height:43px;margin:0 auto 8px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:25px;background:linear-gradient(145deg,#e6c4ff,#8e4bc5 48%,#371454);border:1px solid #e3baff;box-shadow:inset 2px 2px 5px #fff8,inset -3px -3px 6px #160923,0 4px 8px #0009;text-shadow:0 2px 3px #311044}
+.shortcut.gold .shortcut-icon{background:linear-gradient(145deg,#fff0a6,#d79b24 55%,#70400a);border-color:#ffe9a0}
+.shortcut b{font-size:11px;display:block;white-space:nowrap}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 16px}
+.menu-tile{border:1px solid #54336c;background:linear-gradient(145deg,#281638,#100a18);border-radius:14px;padding:13px;color:#fff;text-align:left;display:flex;align-items:center;gap:11px;box-shadow:0 4px 0 #08040d,0 7px 12px #0007}
+.menu-tile .tile-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e4c0ff,#8a49bd 55%,#32134c);font-size:23px;box-shadow:inset 2px 2px 5px #fff8,0 4px 7px #0009}
+.menu-tile strong{font-size:12px;line-height:1.4}
+.page-heading{margin:20px 16px 8px;font-size:21px}
+.page-subtitle{margin:0 16px 18px;color:#cdbbdc;font-size:13px;line-height:1.5}
+.back-button{margin:14px 16px 0;padding:9px 13px;border:1px solid #70449a;background:#21132e;color:#e8d5f5;border-radius:9px}
+.feature-card{margin:12px 16px;padding:17px;border:1px solid #624080;border-radius:17px;background:linear-gradient(145deg,#2c1741,#110a19);box-shadow:0 6px 15px #0007}
+.feature-card h3{margin:0 0 8px}
+.feature-card p{color:#cdbbdc;font-size:13px;line-height:1.5}
+.feature-top{display:flex;align-items:center;gap:13px}
+.feature-icon{width:53px;height:53px;display:grid;place-items:center;flex:none;font-size:29px;border-radius:15px;background:linear-gradient(145deg,#f0d5ff,#9c59c8 55%,#37144e);box-shadow:inset 2px 2px 6px #fff9,0 5px 10px #0009}
+.feature-icon.gold{background:linear-gradient(145deg,#fff1ae,#dfa52c 55%,#70400a)}
+.action-button{width:100%;padding:13px;border-radius:10px;border:1px solid #c49be4;background:linear-gradient(110deg,#7846a1,#35164e);color:#fff;font-weight:bold}
+.action-button:disabled{opacity:.48;cursor:not-allowed}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px}
+.calendar-day{text-align:center;padding:9px 2px;border-radius:9px;border:1px solid #503268;background:#160d20;font-size:10px;color:#d8c5e7}
+.calendar-day strong{display:block;font-size:13px;margin-top:6px;color:#fff}
+.calendar-day.done{border-color:#d5a83c;background:linear-gradient(145deg,#594018,#21150b)}
+.calendar-day.done strong{color:#ffe08a}
+.calendar-day.today{border-color:#c99aff;box-shadow:0 0 10px #a85ee866}
+.status-note{padding:11px;border-radius:10px;background:#1b1126;color:#d9c4e9;font-size:12px;line-height:1.5;margin-top:12px}
+.mission-card{margin:10px 16px;padding:15px;border:1px solid #54336c;border-radius:14px;background:linear-gradient(120deg,#2a1740,#120b1a);display:flex;align-items:center;gap:12px}
+.mission-card .mission-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe8a1,#c68b25,#5d3509);font-size:23px;box-shadow:inset 2px 2px 4px #fff9,0 4px 8px #0008}
+.mission-card b{font-size:13px}.mission-card p{font-size:11px;color:#cdbbdc;margin:5px 0}
+.mission-card button{margin-left:auto;background:#39234d;border:1px solid #8d65aa;color:#fff;border-radius:8px;padding:9px;font-size:11px}
+.vip-card{margin:14px 16px;padding:18px;border-radius:17px;position:relative;overflow:hidden;color:#17131b;box-shadow:0 7px 18px #0009,inset 0 1px 2px #fff9}
+.vip-card:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-55px;top:-70px;background:#ffffff30}
+.vip-card.silver{background:linear-gradient(130deg,#f4f4f4,#a9b1bf 48%,#e5e8ed)}
+.vip-card.gold{background:linear-gradient(130deg,#fff0a4,#d8a42f 50%,#9c6816)}
+.vip-card.diamond{background:linear-gradient(130deg,#e6fbff,#8ac8e8 50%,#3978a8)}
+.vip-card h2{margin:0 0 5px;font-size:23px}
+.vip-card .tier-label{font-size:11px;letter-spacing:2px;font-weight:bold}
+.vip-card .vip-price{font-size:25px;font-weight:900;margin:12px 0 3px}
+.vip-card .vip-duration{font-size:12px}
+.vip-card .vip-symbol{font-size:39px;float:right;position:relative;z-index:1;text-shadow:0 3px 5px #0003}
+.vip-card button{margin-top:14px;background:#17101e;color:#fff;border:1px solid #ffffff8a;padding:11px 14px;border-radius:9px;font-weight:bold}
+.detail-panel{display:none;margin:0 16px 14px;padding:15px;border:1px solid #8058a0;border-radius:13px;background:#1b1027;font-size:13px;line-height:1.6}
+.detail-panel.show{display:block}
+.detail-panel ul{padding-left:20px;color:#e1d4eb}
+.floating-shortcuts{position:absolute;right:8px;top:9px;z-index:5;display:flex;flex-direction:column;gap:7px}
+.floating-shortcuts button{width:39px;height:39px;border-radius:13px;border:1px solid #e0b7ff;background:linear-gradient(145deg,#d8adf5,#7b3ba8 60%,#29103e);color:#fff;font-size:19px;box-shadow:0 3px 8px #000b,inset 2px 2px 4px #fff8;padding:0}
+#videoStage{padding-right:0}
+#videoStage .floating-shortcuts{top:8px;right:8px}
+#videoStage .floating-shortcuts button{width:34px;height:34px;font-size:16px}
 </style>
 </head>
 <body>
@@ -81,6 +134,11 @@ nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.acti
 
 <main id="home" class="page active">
  <div class="hero"><div class="tag">✦ DRAMA PILIHAN</div><h1>Temukan drama favoritmu</h1><div class="note">Streaming episode pilihan di VidooCash.</div></div>
+ <div class="shortcut-row">
+  <button class="shortcut" onclick="openCheckinPage()"><span class="shortcut-icon">▦</span><b>Check-in</b></button>
+  <button class="shortcut gold" onclick="openMissionPage()"><span class="shortcut-icon">🎯</span><b>Misi</b></button>
+  <button class="shortcut" onclick="openVipPage()"><span class="shortcut-icon">♛</span><b>VIP</b></button>
+ </div>
  <div class="search-wrap">
   <input id="searchInput" class="search" type="search" placeholder="Cari judul drama..." autocomplete="off">
   <div id="recentSearches" class="recent"></div>
@@ -90,7 +148,7 @@ nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.acti
  <h3>▶ Lanjutkan Menonton <button class="link-button" onclick="showHistoryPage()">Lihat semua</button></h3>
  <div id="homeHistory" class="history-list"></div>
  <h3>🎁 Check-in Harian</h3>
- <div class="empty" id="checkinCard"><b>Hadiah Check-in: 20 Koin</b><p id="checkinMessage">Memeriksa status check-in...</p><button id="checkinButton" disabled>HADIAH BELUM TERSEDIA</button></div>
+ <div class="empty" id="checkinCard"><b>Hadiah Check-in: 20 Koin</b><p id="checkinMessage">Memeriksa status check-in...</p><button id="checkinButton" disabled onclick="openCheckinPage()">LIHAT CHECK-IN</button></div>
 </main>
 
 <main id="video" class="page">
@@ -100,6 +158,11 @@ nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.acti
   <div class="player-top"><b id="episodeTitle">Memuat video...</b><div style="display:flex;gap:6px"><button id="fullscreenButton" onclick="toggleFullscreen()">⛶</button><button onclick="closePlayer()">Tutup ✕</button></div></div>
   <div id="videoStage">
    <video id="videoPlayer" playsinline preload="metadata"></video>
+   <div class="floating-shortcuts">
+    <button title="Check-in Harian" onclick="openCheckinPage()">▦</button>
+    <button title="Misi & Tantangan" onclick="openMissionPage()">🎯</button>
+    <button id="playerVipShortcut" title="VIP" onclick="openVipPage()">♛</button>
+   </div>
    <div id="gestureLayer">
     <div class="gesture-zone" data-zone="left"></div><div class="gesture-zone" data-zone="center"></div><div class="gesture-zone" data-zone="right"></div>
    </div>
@@ -133,6 +196,7 @@ nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.acti
   <div class="profile-row"><span>Koin Dibeli</span><b id="purchasedCoins">0</b></div>
   <div class="profile-row"><span>👑 Status VIP</span><b id="vipStatus">Belum VIP</b></div>
   <div class="profile-row"><span>Paket VIP</span><b id="vipPlan">-</b></div>
+  <div class="profile-row"><span>VIP Mulai</span><b id="vipStart">-</b></div>
   <div class="profile-row"><span>VIP Berakhir</span><b id="vipExpiry">-</b></div>
   <hr style="border-color:#382348;margin:18px 0">
   <div class="profile-row"><span>🎁 Kode Referral</span><b id="referralCode">-</b></div>
@@ -142,7 +206,120 @@ nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.acti
   <button id="adminDashboardButton" class="admin-button" type="button" onclick="window.location.href='admin.html'">♛ BUKA DASHBOARD ADMIN</button>
   <button class="logout" onclick="logout()">KELUAR DARI AKUN</button>
  </div>
- <h3>Menu Saya</h3><div class="empty"><button class="link-button" onclick="showHistoryPage()">Riwayat Tontonan</button><br>My List (segera hadir)<br>Riwayat Koin<br>Pengaturan Akun</div>
+ <h3>Menu Saya</h3>
+ <div class="menu-grid">
+  <button class="menu-tile" onclick="openRewardPage()"><span class="tile-icon">🎁</span><strong>AMBIL HADIAH</strong></button>
+  <button class="menu-tile" onclick="openVipPage()"><span class="tile-icon">♛</span><strong>VIP MEMBER</strong></button>
+  <button class="menu-tile" onclick="showHistoryPage()"><span class="tile-icon">▶</span><strong>Riwayat Tontonan</strong></button>
+  <button class="menu-tile" onclick="alert('My List akan diaktifkan pada tahap berikutnya.')"><span class="tile-icon">♡</span><strong>My List</strong></button>
+  <button class="menu-tile" onclick="alert('Riwayat koin akan diaktifkan setelah API transaksi tersedia.')"><span class="tile-icon">🪙</span><strong>Riwayat Koin</strong></button>
+  <button class="menu-tile" onclick="alert('Pengaturan akun akan ditambahkan pada tahap berikutnya.')"><span class="tile-icon">⚙</span><strong>Pengaturan Akun</strong></button>
+ </div>
+</main>
+
+<!-- Halaman AMBIL HADIAH -->
+<main id="rewardPage" class="page">
+ <button class="back-button" onclick="showPage('profile')">← Kembali ke Profil</button>
+ <h2 class="page-heading">🎁 AMBIL HADIAH</h2>
+ <p class="page-subtitle">Kumpulkan koin dan dapatkan berbagai hadiah menarik!</p>
+ <div class="feature-card">
+  <div class="feature-top"><div class="feature-icon gold">🎁</div><div><h3>Pusat Hadiah VidooCash</h3><div class="note">Pilih cara mendapatkan hadiah di bawah ini.</div></div></div>
+ </div>
+ <div class="feature-card" onclick="openCheckinPage()" style="cursor:pointer">
+  <div class="feature-top"><div class="feature-icon">▦</div><div><h3>Check-in Harian</h3><div class="note">Hadiah harian 20 koin setelah verifikasi iklan.</div></div></div>
+  <button class="action-button" style="margin-top:15px" onclick="event.stopPropagation();openCheckinPage()">BUKA CHECK-IN</button>
+ </div>
+ <div class="feature-card" onclick="openMissionPage()" style="cursor:pointer">
+  <div class="feature-top"><div class="feature-icon gold">🎯</div><div><h3>Misi & Tantangan</h3><div class="note">Selesaikan tantangan untuk memperoleh hadiah saat misi resmi tersedia.</div></div></div>
+  <button class="action-button" style="margin-top:15px" onclick="event.stopPropagation();openMissionPage()">LIHAT MISI</button>
+ </div>
+</main>
+
+<!-- Halaman Check-in -->
+<main id="checkinPage" class="page">
+ <button class="back-button" onclick="openRewardPage()">← Kembali ke AMBIL HADIAH</button>
+ <h2 class="page-heading">▦ Check-in Harian</h2>
+ <p class="page-subtitle">Check-in satu kali setiap hari. Hadiah harian sebesar 20 koin.</p>
+ <div class="feature-card">
+  <div class="feature-top"><div class="feature-icon">▦</div><div><h3>Kalender Check-in</h3><div class="note">Periksa status check-in harianmu.</div></div></div>
+  <div class="calendar" id="checkinCalendar">
+   <div class="calendar-day">SEN<strong>—</strong></div>
+   <div class="calendar-day">SEL<strong>—</strong></div>
+   <div class="calendar-day">RAB<strong>—</strong></div>
+   <div class="calendar-day">KAM<strong>—</strong></div>
+   <div class="calendar-day">JUM<strong>—</strong></div>
+   <div class="calendar-day">SAB<strong>—</strong></div>
+   <div class="calendar-day">MIN<strong>—</strong></div>
+  </div>
+  <div class="status-note" id="checkinPageMessage">Memeriksa status check-in dari server...</div>
+  <button id="checkinPageButton" class="action-button" disabled style="margin-top:13px">MENUNGGU VERIFIKASI IKLAN</button>
+  <p class="note">Hadiah tidak dapat diklaim berulang kali pada hari yang sama. Tombol klaim hanya akan aktif setelah sistem verifikasi iklan resmi tersedia.</p>
+ </div>
+</main>
+
+<!-- Halaman Misi -->
+<main id="missionPage" class="page">
+ <button class="back-button" onclick="openRewardPage()">← Kembali ke AMBIL HADIAH</button>
+ <h2 class="page-heading">🎯 Misi & Tantangan</h2>
+ <p class="page-subtitle">Selesaikan misi VidooCash untuk mengumpulkan hadiah.</p>
+ <div class="feature-card">
+  <div class="feature-top"><div class="feature-icon gold">🏆</div><div><h3>Pusat Misi</h3><div class="note">Misi resmi akan ditampilkan di halaman ini.</div></div></div>
+  <div class="status-note">Misi dan jumlah hadiah sedang disiapkan. Belum ada misi aktif yang dapat diklaim. Kami tidak akan memberikan koin sebelum penyelesaian misi berhasil diverifikasi.</div>
+ </div>
+ <div class="mission-card"><div class="mission-icon">▶</div><div><b>Misi Menonton Drama</b><p>Tantangan menonton akan segera hadir.</p><span class="note">SEGERA HADIR</span></div><button disabled>Belum aktif</button></div>
+ <div class="mission-card"><div class="mission-icon">📺</div><div><b>Misi Waktu Menonton</b><p>Tantangan durasi menonton akan segera hadir.</p><span class="note">SEGERA HADIR</span></div><button disabled>Belum aktif</button></div>
+ <div class="mission-card"><div class="mission-icon">🏅</div><div><b>Tantangan Khusus</b><p>Misi khusus VidooCash akan segera hadir.</p><span class="note">SEGERA HADIR</span></div><button disabled>Belum aktif</button></div>
+</main>
+
+<!-- Halaman VIP -->
+<main id="vipPage" class="page">
+ <button class="back-button" onclick="showPage('profile')">← Kembali ke Profil</button>
+ <h2 class="page-heading">♛ VIP MEMBER</h2>
+ <p class="page-subtitle">Nikmati pengalaman menonton VidooCash tanpa iklan dengan paket keanggotaan VIP.</p>
+
+ <div class="vip-card silver">
+  <span class="vip-symbol">♛</span><div class="tier-label">KEANGGOTAAN VIP</div><h2>SILVER</h2><div class="vip-price">Rp7.000</div><div class="vip-duration">Berlaku 7 hari / 1 minggu</div>
+  <button onclick="showVipDetail('weekly')">LIHAT DETAIL</button>
+ </div>
+ <div id="detail-weekly" class="detail-panel">
+  <h3>VIP Silver — Rp7.000</h3>
+  <p>Masa aktif 7 hari sejak aktivasi pembayaran dikonfirmasi.</p>
+  <ul><li>Menonton tanpa iklan.</li><li>Tidak ada penguncian episode khusus VIP.</li><li>Status VIP tampil di halaman Profil.</li><li>Tanggal mulai dan berakhir ditampilkan di Profil.</li></ul>
+  <p class="note">Pembelian belum tersedia karena integrasi pembayaran belum diaktifkan.</p>
+ </div>
+
+ <div class="vip-card gold">
+  <span class="vip-symbol">♛</span><div class="tier-label">KEANGGOTAAN VIP</div><h2>GOLD</h2><div class="vip-price">Rp25.000</div><div class="vip-duration">Berlaku 30 hari / 1 bulan</div>
+  <button onclick="showVipDetail('monthly')">LIHAT DETAIL</button>
+ </div>
+ <div id="detail-monthly" class="detail-panel">
+  <h3>VIP Gold — Rp25.000</h3>
+  <p>Masa aktif 30 hari sejak aktivasi pembayaran dikonfirmasi.</p>
+  <ul><li>Menonton tanpa iklan.</li><li>Tidak ada penguncian episode khusus VIP.</li><li>Status VIP tampil di halaman Profil.</li><li>Tanggal mulai dan berakhir ditampilkan di Profil.</li></ul>
+  <p class="note">Pembelian belum tersedia karena integrasi pembayaran belum diaktifkan.</p>
+ </div>
+
+ <div class="vip-card diamond">
+  <span class="vip-symbol">💎</span><div class="tier-label">KEANGGOTAAN VIP</div><h2>DIAMOND</h2><div class="vip-price">Rp199.000</div><div class="vip-duration">Berlaku 365 hari / 1 tahun</div>
+  <button onclick="showVipDetail('yearly')">LIHAT DETAIL</button>
+ </div>
+ <div id="detail-yearly" class="detail-panel">
+  <h3>VIP Diamond — Rp199.000</h3>
+  <p>Masa aktif 365 hari sejak aktivasi pembayaran dikonfirmasi.</p>
+  <ul><li>Menonton tanpa iklan.</li><li>Tidak ada penguncian episode khusus VIP.</li><li>Status VIP tampil di halaman Profil.</li><li>Tanggal mulai dan berakhir ditampilkan di Profil.</li></ul>
+  <p class="note">Pembelian belum tersedia karena integrasi pembayaran belum diaktifkan.</p>
+ </div>
+
+ <div class="feature-card">
+  <h3>Informasi & Ketentuan VIP</h3>
+  <p>• Semua paket VIP memberikan akses menonton tanpa iklan selama masa aktif.</p>
+  <p>• VIP bukan sistem penguncian episode. Episode tetap mengikuti ketersediaan konten.</p>
+  <p>• Masa aktif dimulai setelah pembayaran dikonfirmasi dan status VIP berhasil diaktifkan.</p>
+  <p>• Status, paket, tanggal mulai, dan tanggal berakhir dapat dilihat di Profil.</p>
+  <p>• Setelah masa aktif habis, akun kembali ke status biasa.</p>
+  <p>• Perpanjangan paket memerlukan pembayaran dan konfirmasi kembali.</p>
+  <div class="status-note">Pembelian VIP belum dapat dilakukan dari halaman ini. Jangan melakukan transfer sebelum metode pembayaran resmi tersedia di aplikasi.</div>
+ </div>
 </main>
 
 <nav>
@@ -150,6 +327,7 @@ nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.acti
  <button onclick="showPage('video',this)"><span>▶</span>Video</button>
  <button onclick="showPage('profile',this)"><span>♙</span>Profil</button>
 </nav>
+
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
 "use strict";
@@ -159,6 +337,7 @@ const videoStage=document.getElementById("videoStage");
 let hlsInstance=null, activeSeries=null, activeEpisodes=[], currentEpisodeIndex=0;
 let currentReferralCode="", saveTimer=null, isSeeking=false, lastTap={zone:"",time:0}, touchStart=null;
 let allVideos=[];
+let currentUserIsVip=false;
 
 function token(){return localStorage.getItem("vidoocash_token")||""}
 function authHeaders(){return {"Authorization":"Bearer "+token(),"Content-Type":"application/json"}}
@@ -175,6 +354,16 @@ function showPage(id,btn){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
  window.scrollTo(0,0);
+}
+function openRewardPage(){showPage("rewardPage")}
+function openCheckinPage(){showPage("checkinPage");loadCheckinStatus()}
+function openMissionPage(){showPage("missionPage")}
+function openVipPage(){showPage("vipPage")}
+function showVipDetail(plan){
+ const panel=document.getElementById("detail-"+plan);
+ const wasOpen=panel.classList.contains("show");
+ document.querySelectorAll(".detail-panel").forEach(p=>p.classList.remove("show"));
+ if(!wasOpen)panel.classList.add("show");
 }
 function showHistoryPage(){showPage("historyPage");loadWatchHistory(true)}
 async function api(path,options={}){
@@ -433,9 +622,12 @@ async function loadUserProfile(){
   document.getElementById("profileCoins").textContent=coins;document.getElementById("topCoins").textContent=coins;
   document.getElementById("earnedCoins").textContent=Number(user.earned_coins||0).toLocaleString("id-ID");
   document.getElementById("purchasedCoins").textContent=Number(user.purchased_coins||0).toLocaleString("id-ID");
+  currentUserIsVip=Boolean(user.is_vip);
   document.getElementById("vipStatus").textContent=user.is_vip?"VIP Aktif":"Belum VIP";
   document.getElementById("vipPlan").textContent=user.is_vip?(user.vip_plan||"-"):"-";
+  document.getElementById("vipStart").textContent=user.is_vip?formatDate(user.vip_starts_at):"-";
   document.getElementById("vipExpiry").textContent=user.is_vip?formatDate(user.vip_expires_at):"-";
+  document.getElementById("playerVipShortcut").style.display=user.is_vip?"none":"block";
   currentReferralCode=user.referral_code||"";document.getElementById("referralCode").textContent=currentReferralCode||"-";
   document.getElementById("totalReferrals").textContent=Number(user.total_referrals||0).toLocaleString("id-ID")+" orang";
   document.getElementById("qualifiedReferrals").textContent=Number(user.qualified_referrals||0).toLocaleString("id-ID")+" orang";
@@ -447,13 +639,48 @@ async function copyReferralCode(){
  try{await navigator.clipboard.writeText(currentReferralCode);alert("Kode referral berhasil disalin: "+currentReferralCode)}
  catch{alert("Tidak dapat menyalin. Salin secara manual: "+currentReferralCode)}
 }
+function renderCheckinCalendar(checkedIn){
+ const calendar=document.getElementById("checkinCalendar");
+ if(!calendar)return;
+ const names=["SEN","SEL","RAB","KAM","JUM","SAB","MIN"];
+ const today=new Date();
+ const mondayIndex=(today.getDay()+6)%7;
+ calendar.innerHTML="";
+ names.forEach((name,index)=>{
+  const cell=document.createElement("div");
+  cell.className="calendar-day"+(index===mondayIndex?" today":"");
+  cell.innerHTML="<span>"+name+"</span>";
+  const number=document.createElement("strong");
+  number.textContent=index===mondayIndex?(checkedIn?"✓":String(today.getDate())):"—";
+  if(index===mondayIndex&&checkedIn)cell.classList.add("done");
+  cell.appendChild(number);
+  calendar.appendChild(cell);
+ });
+}
 async function loadCheckinStatus(){
- if(!token())return;const message=document.getElementById("checkinMessage"),button=document.getElementById("checkinButton");
+ if(!token())return;
+ const message=document.getElementById("checkinMessage");
+ const button=document.getElementById("checkinButton");
+ const pageMessage=document.getElementById("checkinPageMessage");
+ const pageButton=document.getElementById("checkinPageButton");
  try{
   const data=await api("/api/checkin/status");
-  message.textContent=data.checkedIn?"Kamu sudah check-in hari ini.":"Kamu belum check-in hari ini. Hadiah 20 koin menunggu verifikasi iklan.";
-  button.textContent=data.rewardEnabled?"KLAIM 20 KOIN":"HADIAH BELUM TERSEDIA";button.disabled=!data.rewardEnabled;
- }catch(error){message.textContent=error.message}
+  const checked=Boolean(data.checkedIn);
+  const text=checked?"Kamu sudah check-in hari ini.":"Kamu belum check-in hari ini. Hadiah 20 koin menunggu verifikasi iklan.";
+  message.textContent=text;
+  pageMessage.textContent=text+" Hadiah check-in 20 koin hanya diberikan setelah verifikasi iklan berhasil.";
+  button.textContent=checked?"SUDAH CHECK-IN":"LIHAT CHECK-IN";
+  button.disabled=false;
+  button.onclick=openCheckinPage;
+  pageButton.textContent=checked?"CHECK-IN HARI INI SELESAI":"MENUNGGU VERIFIKASI IKLAN";
+  pageButton.disabled=true;
+  renderCheckinCalendar(checked);
+ }catch(error){
+  message.textContent=error.message;
+  pageMessage.textContent=error.message;
+  button.textContent="LIHAT CHECK-IN";button.disabled=false;
+  pageButton.textContent="STATUS BELUM TERSEDIA";pageButton.disabled=true;
+ }
 }
 function logout(){if(confirm("Apakah kamu yakin ingin keluar?")){localStorage.removeItem("vidoocash_token");window.location.replace("login.html")}}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)saveWatchPosition(true)});
