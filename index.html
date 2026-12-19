@@ -396,13 +396,22 @@ async function loadUserProfile(){
 
   const data = await response.json();
 
-  if(!response.ok || !data.success){
-
+  // Token benar-benar tidak valid atau kedaluwarsa
+  if(response.status === 401){
    localStorage.removeItem("vidoocash_token");
-
    alert("Sesi login berakhir. Silakan login kembali.");
-
    window.location.replace("login.html");
+   return;
+  }
+
+  // Gangguan server tidak langsung menghapus token
+  if(!response.ok || !data.success){
+   document.getElementById("userName").textContent =
+    "Profil belum dapat dimuat";
+
+   document.getElementById("userEmail").textContent =
+    data.message || "Server sedang bermasalah. Coba lagi.";
+
    return;
   }
 
@@ -443,6 +452,7 @@ async function loadUserProfile(){
  }
 
 }
+
 
 // MEMERIKSA STATUS CHECK-IN HARIAN
 async function loadCheckinStatus(){
