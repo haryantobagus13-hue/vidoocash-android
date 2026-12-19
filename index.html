@@ -5,45 +5,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VidooCash</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#08050e;color:white;font-family:Arial,sans-serif;padding-bottom:85px}
 header{padding:20px 17px;background:linear-gradient(130deg,#210d39,#09050f);border-bottom:1px solid #38204d}
-.logo{font-size:27px;font-weight:900}.logo b{color:#ffd34e}.logo small{color:#d9b4ff;font-size:12px}
+.logo{font-size:27px;font-weight:900}
+.logo b{color:#ffd34e}
+.logo small{color:#d9b4ff;font-size:12px}
 .top{display:flex;justify-content:space-between;align-items:center}
 .coins{background:#241638;color:#ffd54d;border:1px solid #78532a;border-radius:30px;padding:10px 13px;font-weight:bold}
 h3{margin:24px 16px 13px}
 .vip{margin:17px;padding:19px;border-radius:18px;background:linear-gradient(120deg,#58300b,#e6ad34,#6d3c0a);color:#160d08;box-shadow:0 0 20px #b77b273d}
-.vip h2{margin:0 0 8px}.vip button{background:#17101f;color:#ffd65b;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;margin-top:12px}
+.vip h2{margin:0 0 8px}
+.vip button{background:#17101f;color:#ffd65b;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;margin-top:12px}
 .hero{margin:16px;height:205px;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,#13071e,#50236b,#180d27);border:1px solid #70449a}
-.hero .tag{color:#ffd34e;font-size:12px}.hero h1{font-size:27px;margin:8px 0}
+.hero .tag{color:#ffd34e;font-size:12px}
+.hero h1{font-size:27px;margin:8px 0}
 .hero button{background:#e9b83d;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;width:max-content}
 .cards{display:flex;gap:12px;overflow-x:auto;padding:0 16px 10px}
 .poster{min-width:135px;height:185px;border-radius:13px;background:linear-gradient(145deg,#592878,#160b23);display:flex;align-items:end;padding:12px;font-weight:bold;border:1px solid #51336a}
-.poster:nth-child(2){background:linear-gradient(145deg,#87462e,#24101d)}.poster:nth-child(3){background:linear-gradient(145deg,#254d72,#101225)}.poster:nth-child(4){background:linear-gradient(145deg,#805329,#24101c)}
+.poster:nth-child(2){background:linear-gradient(145deg,#87462e,#24101d)}
+.poster:nth-child(3){background:linear-gradient(145deg,#254d72,#101225)}
+.poster:nth-child(4){background:linear-gradient(145deg,#805329,#24101c)}
 .history{margin:0 16px;padding:18px;background:#171020;border:1px solid #382348;border-radius:13px;color:#cdbbdc;font-size:14px}
-.history b{color:#fff}.page{display:none}.page.active{display:block}
+.history b{color:#fff}
+.page{display:none}
+.page.active{display:block}
 .profile-card{margin:0 16px;padding:20px;background:linear-gradient(145deg,#21132e,#120b1b);border:1px solid #583477;border-radius:16px}
-.profile-name{font-size:20px;font-weight:bold;color:#fff}.profile-email{color:#c6afd9;margin-top:7px;overflow-wrap:anywhere}
+.profile-name{font-size:20px;font-weight:bold;color:#fff}
+.profile-email{color:#c6afd9;margin-top:7px;overflow-wrap:anywhere}
 .profile-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #382348}
-.profile-row:last-child{border-bottom:0}.profile-row span{color:#cdbbdc}.profile-row b{color:#ffd34e;text-align:right;overflow-wrap:anywhere}
+.profile-row:last-child{border-bottom:0}
+.profile-row span{color:#cdbbdc}
+.profile-row b{color:#ffd34e;text-align:right;overflow-wrap:anywhere}
 .logout{margin-top:20px;width:100%;padding:13px;background:#35162e;border:1px solid #8b365c;color:#ffb4c7;border-radius:10px;font-weight:bold}
 .admin-button{display:none;margin-top:12px;width:100%;padding:14px;background:linear-gradient(110deg,#7541a1,#32134e);border:1px solid #bd8bea;color:#fff;border-radius:10px;font-weight:bold;font-size:14px}
 nav{position:fixed;bottom:0;left:0;width:100%;background:#130c1c;border-top:1px solid #49305c;display:flex;justify-content:space-around;padding:13px 5px;z-index:10}
-nav button{background:none;border:0;color:#b9a9c9;font-size:13px}nav button.active{color:#ffd34e;font-weight:bold}
+nav button{background:none;border:0;color:#b9a9c9;font-size:13px}
+nav button.active{color:#ffd34e;font-weight:bold}
 nav span{display:block;font-size:20px;margin-bottom:4px}
 .video-card{margin:0 16px 14px;padding:14px;background:#171020;border:1px solid #49305c;border-radius:14px}
 .video-card button,.episode-btn{background:#e9b83d;color:#17101f;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
 #playerSection{display:none;margin:0 16px 20px;padding:14px;background:#130c1c;border:1px solid #70449a;border-radius:15px}
-#playerSection video{width:100%;max-height:55vh;background:#000;border-radius:10px}
 .player-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.player-top button{background:#382348;color:#fff;border:1px solid #70449a;border-radius:8px;padding:8px 12px}
+.player-top button{background:#382348;color:#fff;border:1px solid #70449a;border-radius:8px;padding:9px 12px;font-weight:bold}
+#fullscreenButton{background:#62408a;border-color:#b98be4}
+#videoStage{position:relative;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#videoPlayer{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#videoStage:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;background:#000}
+#videoStage:fullscreen video{width:100%;height:100%;object-fit:contain}
+#videoStage:-webkit-full-screen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;background:#000}
+#videoStage:-webkit-full-screen video{width:100%;height:100%;object-fit:contain}
+#skipOverlay{position:absolute;inset:0 0 22%;display:flex;z-index:2;pointer-events:none}
+.skip-zone{width:50%;height:100%;pointer-events:auto;touch-action:manipulation}
+#skipFeedback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;background:#160b24dd;color:#ffd34e;border:1px solid #b98be4;border-radius:30px;padding:12px 20px;font-size:18px;font-weight:bold;opacity:0;pointer-events:none}
+#skipFeedback.show{animation:skipFlash .7s ease}
+@keyframes skipFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 .episode-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .episode-btn{background:#382348;color:#fff;border:1px solid #70449a}
 .episode-btn.selected{background:#e9b83d;color:#17101f}
 .note{font-size:12px;color:#cdbbdc;line-height:1.5}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -88,18 +113,33 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
 
 <main id="video" class="page">
  <h3>🎬 Semua Drama</h3>
+
  <div class="video-card">
   <b>Video Uji Coba VidooCash</b>
-  <p class="note">Durasi sumber 4 menit 36 detik · Uji pemutar Bamboo Cloud</p>
+  <p class="note">Uji pemutar Bamboo Cloud.</p>
   <button onclick="openTestVideo()">▶ TONTON VIDEO</button>
  </div>
 
  <section id="playerSection">
   <div class="player-top">
    <b id="episodeTitle">Episode 1</b>
-   <button onclick="closePlayer()">Tutup ✕</button>
+   <div style="display:flex;gap:7px">
+    <button id="fullscreenButton" onclick="toggleFullscreen()">⛶ Layar Penuh</button>
+    <button onclick="closePlayer()">Tutup ✕</button>
+   </div>
   </div>
-  <video id="videoPlayer" controls playsinline preload="metadata"></video>
+
+  <div id="videoStage">
+   <video id="videoPlayer" controls playsinline preload="metadata"></video>
+   <div id="skipOverlay">
+    <div class="skip-zone" data-direction="-1"></div>
+    <div class="skip-zone" data-direction="1"></div>
+   </div>
+   <div id="skipFeedback"></div>
+  </div>
+
+  <p class="note">Ketuk dua kali sisi kiri untuk mundur 10 detik, atau sisi kanan untuk maju 10 detik. Gunakan timeline untuk mencari posisi video dalam episode.</p>
+
   <div class="episode-list" id="episodeList"></div>
   <p class="note" id="playerMessage">Episode dibatasi sesuai durasi 2 menit. Episode terakhir mengikuti sisa video.</p>
  </section>
@@ -143,7 +183,6 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
    SALIN KODE REFERRAL
   </button>
 
-  <!-- Tombol ini hanya muncul untuk akun admin -->
   <button
    id="adminDashboardButton"
    class="admin-button"
@@ -166,6 +205,7 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
 <script>
 const API_URL="https://vidoocash-api.haryantobagus13.workers.dev";
 const TEST_HLS_URL="https://cdnapi.bamboo-cloud.com/api/entry/0_5onm39mf/flavors/playlist.m3u8?iid=6b26b06fa4c80726f301f074";
@@ -173,10 +213,13 @@ const EPISODE_SECONDS=120;
 const TOTAL_SECONDS=276;
 
 const videoPlayer=document.getElementById("videoPlayer");
+const videoStage=document.getElementById("videoStage");
+
 let hlsInstance=null;
 let currentEpisode=0;
 let switchingEpisode=false;
 let currentReferralCode="";
+let lastTap={direction:null,time:0};
 
 const episodes=[
  {number:1,start:0,end:120},
@@ -216,8 +259,6 @@ async function loadUserProfile(){
 
   const data=await response.json();
 
-  // Hapus token hanya jika server benar-benar menyatakan 401.
-  // Error 500/503 tidak boleh membuat pengguna otomatis logout.
   if(response.status===401){
    localStorage.removeItem("vidoocash_token");
    alert("Sesi login berakhir. Silakan login kembali.");
@@ -242,7 +283,6 @@ async function loadUserProfile(){
   document.getElementById("purchasedCoins").textContent=Number(user.purchased_coins??0).toLocaleString("id-ID");
   document.getElementById("topCoins").textContent=coins.toLocaleString("id-ID");
 
-  // INFORMASI VIP
   document.getElementById("vipStatus").textContent=
    user.is_vip?"VIP Aktif":"Belum VIP";
 
@@ -252,7 +292,6 @@ async function loadUserProfile(){
   document.getElementById("vipExpiry").textContent=
    user.is_vip?formatDate(user.vip_expires_at):"-";
 
-  // INFORMASI REFERRAL
   currentReferralCode=user.referral_code||"";
 
   document.getElementById("referralCode").textContent=
@@ -264,7 +303,6 @@ async function loadUserProfile(){
   document.getElementById("qualifiedReferrals").textContent=
    Number(user.qualified_referrals??0).toLocaleString("id-ID")+" orang";
 
-  // Tombol dashboard hanya muncul untuk akun admin.
   const adminButton=document.getElementById("adminDashboardButton");
 
   if(adminButton){
@@ -347,16 +385,54 @@ function renderEpisodes(){
  episodes.forEach((ep,index)=>{
   const button=document.createElement("button");
   button.className="episode-btn"+(index===currentEpisode?" selected":"");
-  button.textContent="Episode "+ep.number+" · "+Math.round(ep.end-ep.start)+" dtk";
+  button.textContent="Episode "+ep.number;
   button.onclick=()=>playEpisode(index);
   list.appendChild(button);
  });
 }
 
+function requestVideoFullscreen(){
+ if(document.fullscreenElement===videoStage)return;
+
+ if(videoStage.requestFullscreen){
+  const request=videoStage.requestFullscreen();
+  if(request&&request.catch){
+   request.catch(()=>{
+    document.getElementById("playerMessage").textContent=
+     "Layar penuh otomatis tidak diizinkan perangkat. Gunakan tombol Layar Penuh.";
+   });
+  }
+ }else if(videoPlayer.webkitEnterFullscreen){
+  try{
+   videoPlayer.webkitEnterFullscreen();
+  }catch(error){
+   document.getElementById("playerMessage").textContent=
+    "Gunakan tombol layar penuh pada pemutar jika tersedia.";
+  }
+ }else{
+  document.getElementById("playerMessage").textContent=
+   "Layar penuh tidak didukung browser ini. Video tetap bisa ditonton.";
+ }
+}
+
 function openTestVideo(){
- document.getElementById("playerSection").style.display="block";
- document.getElementById("playerSection").scrollIntoView({behavior:"smooth",block:"start"});
+ const section=document.getElementById("playerSection");
+ section.style.display="block";
+
+ // Mencoba layar penuh saat masih berada dalam tindakan klik pengguna.
+ requestVideoFullscreen();
+
+ section.scrollIntoView({behavior:"smooth",block:"start"});
  playEpisode(0);
+}
+
+function toggleFullscreen(){
+ if(document.fullscreenElement){
+  if(document.exitFullscreen)document.exitFullscreen();
+  return;
+ }
+
+ requestVideoFullscreen();
 }
 
 function playEpisode(index){
@@ -367,21 +443,26 @@ function playEpisode(index){
 
  const ep=episodes[index];
 
- document.getElementById("episodeTitle").textContent="Video Uji Coba — Episode "+ep.number;
+ document.getElementById("episodeTitle").textContent=
+  "Video Uji Coba — Episode "+ep.number;
+
  renderEpisodes();
 
  const startPlayback=()=>{
   try{
    videoPlayer.currentTime=ep.start;
+
    const p=videoPlayer.play();
 
    if(p&&p.catch){
     p.catch(()=>{
-     document.getElementById("playerMessage").textContent="Tekan tombol Play pada video untuk memulai.";
+     document.getElementById("playerMessage").textContent=
+      "Tekan tombol Play pada video untuk memulai.";
     });
    }
   }catch(e){
-   document.getElementById("playerMessage").textContent="Gagal memulai video. Periksa koneksi atau URL streaming.";
+   document.getElementById("playerMessage").textContent=
+    "Gagal memulai video. Periksa koneksi atau URL streaming.";
   }
 
   switchingEpisode=false;
@@ -401,7 +482,9 @@ function playEpisode(index){
 
   hlsInstance.on(Hls.Events.ERROR,(event,data)=>{
    if(data.fatal){
-    document.getElementById("playerMessage").textContent="Streaming gagal dimuat. Coba lagi beberapa saat.";
+    switchingEpisode=false;
+    document.getElementById("playerMessage").textContent=
+     "Streaming gagal dimuat. Coba lagi beberapa saat.";
    }
   });
 
@@ -410,9 +493,45 @@ function playEpisode(index){
   videoPlayer.addEventListener("loadedmetadata",startPlayback,{once:true});
 
  }else{
-  document.getElementById("playerMessage").textContent="Pemutar ini belum mendukung HLS pada perangkat tersebut.";
+  switchingEpisode=false;
+  document.getElementById("playerMessage").textContent=
+   "Pemutar ini belum mendukung HLS pada perangkat tersebut.";
  }
 }
+
+function skipVideo(seconds){
+ const ep=episodes[currentEpisode];
+ if(!ep||switchingEpisode)return;
+
+ const target=Math.min(
+  Math.max(videoPlayer.currentTime+seconds,ep.start),
+  ep.end-0.1
+ );
+
+ videoPlayer.currentTime=target;
+
+ const feedback=document.getElementById("skipFeedback");
+ feedback.textContent=seconds>0?"+10 detik":"−10 detik";
+ feedback.classList.remove("show");
+
+ // Memicu ulang animasi feedback.
+ void feedback.offsetWidth;
+ feedback.classList.add("show");
+}
+
+document.querySelectorAll(".skip-zone").forEach(zone=>{
+ zone.addEventListener("pointerup",event=>{
+  const direction=Number(zone.dataset.direction);
+  const now=Date.now();
+
+  if(lastTap.direction===direction&&now-lastTap.time<350){
+   skipVideo(direction*10);
+   lastTap={direction:null,time:0};
+  }else{
+   lastTap={direction:direction,time:now};
+  }
+ });
+});
 
 videoPlayer.addEventListener("timeupdate",()=>{
  if(switchingEpisode)return;
@@ -425,7 +544,8 @@ videoPlayer.addEventListener("timeupdate",()=>{
   }else{
    videoPlayer.pause();
    videoPlayer.currentTime=ep.end;
-   document.getElementById("playerMessage").textContent="Video uji coba selesai.";
+   document.getElementById("playerMessage").textContent=
+    "Video uji coba selesai.";
   }
  }
 });
@@ -444,6 +564,11 @@ videoPlayer.addEventListener("seeking",()=>{
 
 function closePlayer(){
  videoPlayer.pause();
+
+ if(document.fullscreenElement&&document.exitFullscreen){
+  document.exitFullscreen();
+ }
+
  document.getElementById("playerSection").style.display="none";
 
  if(hlsInstance){
